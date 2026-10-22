@@ -120,7 +120,7 @@ def mnist_noisy_pixels(image_file: str, seed: int = 2026):
     return bytes(pixels)
 
 
-def read_weights(path: Path):
+def read_weights(path: Path) -> list[float]:
     """Return flat W1,b1,W2,b2 values. No inference or backprop provided."""
     data = Path(path).read_bytes()
     if (
