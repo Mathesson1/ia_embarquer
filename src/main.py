@@ -32,7 +32,7 @@ def calc_score(
     return a, predicted_y
 
 
-def test(digit: str, theta: list[float], bias: float, step: float):
+def train(digit: str, theta: list[float], bias: float, step: float):
     values, target = read_pattern(Path(f"./patterns/{digit}.txt"))
 
     loops = 0
@@ -63,6 +63,51 @@ def test(digit: str, theta: list[float], bias: float, step: float):
     print(f"Correctly predicted {target} in {loops} loops")
 
 
+def train_both(digit1: str, digit2: str, theta: list[float], bias: float, step: float):
+    values1, target1 = read_pattern(Path(f"./patterns/{digit1}.txt"))
+    values2, target2 = read_pattern(Path(f"./patterns/{digit2}.txt"))
+
+    loops = 0
+
+    ctheta = theta[:]
+    cbias = bias
+
+    length = len(values1)
+    weights = make_weights(ctheta, length)
+
+    error = 0
+    g = [0] * length
+    gb = 0
+
+    order = random.randint(0, 1) == 0
+    _, prediction = (
+        calc_score(values1, weights, cbias)
+        if order
+        else calc_score(values2, weights, cbias)
+    )
+    correct = False
+
+    while correct == False and loops <= 1000:
+        prediction_error = prediction == (target1 if order else target2)
+        _, prediction = (
+            calc_score(values2, weights, cbias)
+            if not order
+            else calc_score(values1, weights, cbias)
+        )
+        prediction_error += prediction == (target1 if not order else target2)
+        correct = prediction_error == 0
+
+        error = prediction_error - prediction
+        gb = -error
+        cbias = cbias - step * gb
+        loops += 1
+
+    if loops > 1000:
+        print("Failed")
+    else:
+        print(f"OK in {loops} loops")
+
+
 def main():
     random.seed(time())
 
@@ -70,8 +115,10 @@ def main():
     step: float = 0.01
     theta: list[float] = [-0.1, 0.1]
 
-    test(DIGITS[0], theta, bias, step)
-    test(DIGITS[1], theta, bias, step)
+    train(DIGITS[0], theta, bias, step)
+    train(DIGITS[1], theta, bias, step)
+
+    train_both(DIGITS[0], DIGITS[1], theta, bias, step)
 
 
 if __name__ == "__main__":
