@@ -85,7 +85,7 @@ def train(digit: str, theta: list[float], bias: float, step: float):
         gb = -error
         cbias = cbias - step * gb
 
-        #calculate the new score with the updated weights and bias
+        # calculate the new score with the updated weights and bias
         a, prediction = calc_score(values, weights, cbias)
         # print(f"Value: {a}\nPredicted: {prediction}\nTarget: {target}")
         loops += 1
@@ -107,7 +107,7 @@ def train_both(digit1: str, digit2: str, theta: list[float], bias: float, step: 
     values2, target2 = read_pattern(Path(f"./patterns/{digit2}.txt"))
 
     loops = 0
-
+    max_loops = 1000
     ctheta = theta[:]
     cbias = bias
 
@@ -115,15 +115,14 @@ def train_both(digit1: str, digit2: str, theta: list[float], bias: float, step: 
     weights = make_weights(ctheta, length)
 
     error = 0
-    g = [0] * length
     gb = 0
 
     order = random.randint(0, 1) == 0
     correct = False
 
-    #training loop, stop after 1000 loops to avoid infinite loop
-    while correct == False and loops <= 1000:
-        #predict one then the other
+    # training loop, stop after 1000 loops to avoid infinite loop
+    while correct is False and loops <= max_loops:
+        # predict one then the other
         _, prediction = (
                 calc_score(values1, weights, cbias)
                 if order
@@ -135,18 +134,18 @@ def train_both(digit1: str, digit2: str, theta: list[float], bias: float, step: 
             if order
             else calc_score(values1, weights, cbias)
         )
-        #if the two prediction are correct prediction_error will be True, else it will be False
+        # if the two prediction are correct prediction_error will be True, else it will be False
         prediction_error += int(prediction == (target1 if not order else target2))
         correct = prediction_error == 2
 
-        #setup the next loop, if the prediction is wrong update the weights and bias
+        # setup the next loop, if the prediction is wrong update the weights and bias
         error = prediction_error - prediction
         gb = -error
         cbias = cbias - step * gb
         loops += 1
         order = random.randint(0, 1) == 0
 
-    if loops > 1000:
+    if loops > max_loops:
         print("Failed")
     else:
         print(f"OK in {loops} loops")
@@ -159,8 +158,8 @@ def main():
     step: float = 0.01
     theta: list[float] = [-0.1, 0.1]
 
-    train(DIGITS[0], theta, bias, step)
-    train(DIGITS[1], theta, bias, step)
+    # train(DIGITS[0], theta, bias, step)
+    #train(DIGITS[1], theta, bias, step)
 
     train_both(DIGITS[0], DIGITS[1], theta, bias, step)
 
