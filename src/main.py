@@ -107,7 +107,7 @@ def train_both(digit1: str, digit2: str, theta: list[float], bias: float, step: 
     values2, target2 = read_pattern(Path(f"./patterns/{digit2}.txt"))
 
     loops = 0
-
+    max_loops = 1000
     ctheta = theta[:]
     cbias = bias
 
@@ -115,14 +115,13 @@ def train_both(digit1: str, digit2: str, theta: list[float], bias: float, step: 
     weights = make_weights(ctheta, length)
 
     error = 0
-    g = [0] * length
     gb = 0
 
     order = random.randint(0, 1) == 0
     correct = False
 
     # training loop, stop after 1000 loops to avoid infinite loop
-    while correct == False and loops <= 1000:
+    while correct is False and loops <= max_loops:
         # predict one then the other
         _, prediction = (
                 calc_score(values1, weights, cbias)
@@ -146,7 +145,7 @@ def train_both(digit1: str, digit2: str, theta: list[float], bias: float, step: 
         loops += 1
         order = random.randint(0, 1) == 0
 
-    if loops > 1000:
+    if loops > max_loops:
         print("Failed")
     else:
         print(f"OK in {loops} loops")
@@ -159,8 +158,8 @@ def main():
     step: float = 0.01
     theta: list[float] = [-0.1, 0.1]
 
-    train(DIGITS[0], theta, bias, step)
-    train(DIGITS[1], theta, bias, step)
+    # train(DIGITS[0], theta, bias, step)
+    #train(DIGITS[1], theta, bias, step)
 
     train_both(DIGITS[0], DIGITS[1], theta, bias, step)
 
