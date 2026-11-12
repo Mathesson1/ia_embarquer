@@ -85,7 +85,7 @@ def train(digit: str, theta: list[float], bias: float, step: float):
         gb = -error
         cbias = cbias - step * gb
 
-        #calculate the new score with the updated weights and bias
+        # calculate the new score with the updated weights and bias
         a, prediction = calc_score(values, weights, cbias)
         # print(f"Value: {a}\nPredicted: {prediction}\nTarget: {target}")
         loops += 1
@@ -121,9 +121,9 @@ def train_both(digit1: str, digit2: str, theta: list[float], bias: float, step: 
     order = random.randint(0, 1) == 0
     correct = False
 
-    #training loop, stop after 1000 loops to avoid infinite loop
+    # training loop, stop after 1000 loops to avoid infinite loop
     while correct == False and loops <= 1000:
-        #predict one then the other
+        # predict one then the other
         _, prediction = (
                 calc_score(values1, weights, cbias)
                 if order
@@ -135,11 +135,11 @@ def train_both(digit1: str, digit2: str, theta: list[float], bias: float, step: 
             if order
             else calc_score(values1, weights, cbias)
         )
-        #if the two prediction are correct prediction_error will be True, else it will be False
+        # if the two prediction are correct prediction_error will be True, else it will be False
         prediction_error += int(prediction == (target1 if not order else target2))
         correct = prediction_error == 2
 
-        #setup the next loop, if the prediction is wrong update the weights and bias
+        # setup the next loop, if the prediction is wrong update the weights and bias
         error = prediction_error - prediction
         gb = -error
         cbias = cbias - step * gb
